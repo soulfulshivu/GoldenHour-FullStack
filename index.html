@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoldenHour — Emergency Care That Saves Crash Victims</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>GoldenHour</h1>
+      <p class="subtitle">AI Crash Triage &amp; Hospital Pre-Alert System · By Shivanshi Karanjai</p>
+    </div>
+    <div class="status-pill" id="connStatus">Checking backend...</div>
+  </header>
+
+  <main class="grid">
+    <!-- Left: Bystander Capture -->
+    <section class="card">
+      <h2>1. Bystander SOS Capture</h2>
+      <p class="hint">Speak or type what you see. Your GPS location attaches automatically and pushes straight to the ER backend.</p>
+
+      <div class="btn-row">
+        <button class="btn-outline" id="voiceBtn" type="button">🎤 Speak (10s Voice Note)</button>
+        <button class="btn-outline" id="gpsBtn" type="button">📍 Use My Live GPS</button>
+      </div>
+
+      <textarea id="noteInput" placeholder="e.g. Two people hurt near crossing, heavy bleeding, passenger pinned, smoke near engine..."></textarea>
+
+      <div class="coords-row">
+        <label>Lat: <input id="latInput" type="number" step="0.0001" value="22.5726" /></label>
+        <label>Lng: <input id="lngInput" type="number" step="0.0001" value="88.3639" /></label>
+      </div>
+
+      <button class="btn-sos" id="sosBtn" type="button">🚨 Trigger Crash SOS &amp; Pre-Alert ER</button>
+      <p class="feedback" id="feedback"></p>
+    </section>
+
+    <!-- Right: Hospital ER Live Feed -->
+    <section class="card">
+      <div class="card-head">
+        <h2>2. Hospital ER Live Pre-Arrival Feed</h2>
+        <button class="btn-small" id="clearBtn" type="button">Clear Feed</button>
+      </div>
+      <div id="erFeed" class="feed">
+        <div class="empty">Waiting for incoming crash alerts from backend...</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
